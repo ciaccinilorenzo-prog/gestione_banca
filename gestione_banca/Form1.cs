@@ -12,9 +12,148 @@ namespace gestione_banca
 {
     public partial class Form1 : Form
     {
+        int[] // array interi 
+        saldo = new int[] {11534, -2345, 3451, 127, 45673, -13, 3452};
+        // fine array interi
+        int i;
+
+        string[] numero = new string[] { "11264", "99780", "00342", "03419", "34562", "09887", "02341" },
+            nome = new string[] {"Roggero Mario", "Bianchi Luigi", "Belli giulia", "Dotti Fabio", "Merli Gianna", "Zeri Giulio", "Botti Maria"};
         public Form1()
         {
             InitializeComponent();
+        }
+
+        private void cmb_dato_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+            switch(cmb_dato.SelectedIndex)
+            {
+                case 1:
+                    txt_nome.Visible = true;
+                    lbl_nome.Visible = true;
+                    txt_importo.Visible = false;
+                    lbl_saldo.Visible = false;
+                    txt_numero.Visible = false;
+                    lbl_numero.Visible = false;
+                    btn_controllo.Enabled = true;
+                    break;
+
+                case 3:
+                    txt_nome.Visible = false;
+                    lbl_nome.Visible = false;
+                    txt_importo.Visible = false;
+                    lbl_saldo.Visible = false;
+                    txt_numero.Visible = true;
+                    lbl_numero.Visible = true;
+                    btn_controllo.Enabled = true;
+                    break;
+
+                case 2: 
+                    txt_nome.Visible=false;
+                    lbl_nome.Visible = false;
+                    txt_importo.Visible=true;
+                    lbl_saldo.Visible = true;
+                    txt_numero.Visible = false;
+                    lbl_numero.Visible = false;
+                    btn_controllo.Enabled = true;
+                    break;
+
+                case 0:
+                    txt_importo.Visible= false;
+                    lbl_saldo.Visible= false;
+                    txt_numero.Visible = false;
+                    lbl_numero.Visible= false;
+                    txt_nome.Visible = false;
+                    lbl_nome.Visible = false;
+                    btn_controllo.Enabled = false;
+                    break;
+            }
+        }
+
+        private void btn_poveri_Click(object sender, EventArgs e)
+        {
+            btn_poveri.Visible = false;
+            btn_nascondi_poveri.Visible = true;
+            i = 0;
+            string output = "";
+            while (i < 7)
+            {
+                if (saldo[i] < 0)
+                {
+                    output = output + nome[i] + ", ";
+                }
+                
+                i++;
+            }
+
+            lbl_poveri.Text = "I clienti con il conto negativo (i poveri) sono: " + output;
+        }
+
+        private void btn_nascondi_poveri_Click(object sender, EventArgs e)
+        {
+            btn_poveri.Visible = true;
+            btn_nascondi_poveri.Visible = false;
+            lbl_poveri.Text = "";
+            
+        }
+
+        private void btn_visualizza_M_Click(object sender, EventArgs e)
+        {
+            btn_visualizza_M.Visible = false;
+            btn_nascondi_M.Visible = true;
+            i = 0;
+            float output = 0;
+            for (i = 0; i < 7; i++)
+            {
+                output += saldo[i];
+            }
+            output /= 7;
+            lbl_media.Text = "La Media Dei Conti Ammonta a: " + output;
+        }
+
+        private void btn_nascondi_m_Click(object sender, EventArgs e)
+        {
+            btn_poveri.Visible = true;
+            btn_nascondi_poveri.Visible = false;
+            lbl_media.Text = "";
+        }
+
+        
+
+        private void btn_controllo_Click(object sender, EventArgs e)
+        {
+            switch (cmb_dato.SelectedIndex)
+            {
+                case 1:
+
+                    while (txt_nome.Text != nome[i])
+                    {
+                        i++;
+                    }
+                    lbl_nome.Text = "Il Saldo Ammonta a: " + saldo[i] + ", il Numero Cliente è: " + numero[i];
+                    break;
+
+                case 3:
+                    while (txt_numero.Text != numero[i])
+                    {
+                        i++;
+                    }
+                    lbl_numero.Text = "Il Cliente Selezionato è: " + nome[i] + ", Il Saldo Ammonta a:" + saldo[i];
+                    break;
+
+                case 2:
+                    while (txt_importo.Text != Convert.ToString(saldo[i]))
+                    {
+                        i++;
+                    }
+                    lbl_saldo.Text = "Il Cliente Selezionato è: " + nome[i] + ", il Numero Cliente è: " + numero[i];
+                    break;
+
+                case 0:
+                    
+                    break;
+            }
         }
     }
 }
