@@ -45,6 +45,7 @@
             this.btn_nascondi_M = new System.Windows.Forms.Button();
             this.btn_visualizza_M = new System.Windows.Forms.Button();
             this.lbl_media = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // cmb_dato
@@ -94,6 +95,7 @@
             this.txt_importo.Name = "txt_importo";
             this.txt_importo.Size = new System.Drawing.Size(67, 20);
             this.txt_importo.TabIndex = 4;
+            this.txt_importo.Visible = false;
             // 
             // lbl_nome
             // 
@@ -127,6 +129,7 @@
             // 
             // btn_controllo
             // 
+            this.btn_controllo.Enabled = false;
             this.btn_controllo.Location = new System.Drawing.Point(26, 150);
             this.btn_controllo.Name = "btn_controllo";
             this.btn_controllo.Size = new System.Drawing.Size(87, 27);
@@ -162,6 +165,7 @@
             this.lbl_poveri.Name = "lbl_poveri";
             this.lbl_poveri.Size = new System.Drawing.Size(2, 15);
             this.lbl_poveri.TabIndex = 11;
+            this.lbl_poveri.Visible = false;
             // 
             // btn_nascondi_poveri
             // 
@@ -212,12 +216,23 @@
             this.lbl_media.Name = "lbl_media";
             this.lbl_media.Size = new System.Drawing.Size(2, 15);
             this.lbl_media.TabIndex = 16;
+            this.lbl_media.Visible = false;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(309, 285);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(35, 13);
+            this.label3.TabIndex = 17;
+            this.label3.Text = "label3";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(730, 399);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.lbl_media);
             this.Controls.Add(this.btn_nascondi_M);
             this.Controls.Add(this.btn_visualizza_M);
@@ -237,6 +252,7 @@
             this.Controls.Add(this.cmb_dato);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -261,6 +277,7 @@
         private System.Windows.Forms.Button btn_nascondi_M;
         private System.Windows.Forms.Button btn_visualizza_M;
         private System.Windows.Forms.Label lbl_media;
+        private System.Windows.Forms.Label label3;
     }
 }
 

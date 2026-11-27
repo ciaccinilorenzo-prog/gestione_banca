@@ -17,11 +17,39 @@ namespace gestione_banca
         // fine array interi
         int i;
 
-        string[] numero = new string[] { "11264", "99780", "00342", "03419", "34562", "09887", "02341" },
-            nome = new string[] {"Roggero Mario", "Bianchi Luigi", "Belli giulia", "Dotti Fabio", "Merli Gianna", "Zeri Giulio", "Botti Maria"};
+        public struct persona
+        {
+            public string cognome;
+            public string nome; 
+        }
+
+        string[] numero = new string[] { "11264", "99780", "00342", "03419", "34562", "09887", "02341" };
+        persona[] persone;
+
         public Form1()
         {
             InitializeComponent();
+        }
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            persona mario, p2, p3, p4, p5, p6, p7;
+            mario.nome = "Mario";
+            mario.cognome = "Roggero";
+            p2.nome = "Luigi";
+            p2.cognome = "Bianchi";
+            p3.nome = "Giulia";
+            p3.cognome = "Belli";
+            p4.nome = "Fabio";
+            p4.cognome = "Dotti";
+            p5.nome = "Gianna";
+            p5.cognome = "Merli";
+            p6.nome = "Giulio";
+            p6.cognome = "Zeri";
+            p7.nome = "Maria";
+            p7.cognome = "Botti";
+            
+
+            persone = new persona[] { mario, p2, p3, p4, p5, p6, p7 };
         }
 
         private void cmb_dato_SelectedIndexChanged(object sender, EventArgs e)
@@ -73,6 +101,7 @@ namespace gestione_banca
 
         private void btn_poveri_Click(object sender, EventArgs e)
         {
+            lbl_poveri.Visible = true;
             btn_poveri.Visible = false;
             btn_nascondi_poveri.Visible = true;
             i = 0;
@@ -94,12 +123,13 @@ namespace gestione_banca
         {
             btn_poveri.Visible = true;
             btn_nascondi_poveri.Visible = false;
-            lbl_poveri.Text = "";
+            lbl_poveri.Visible = false;
             
         }
 
         private void btn_visualizza_M_Click(object sender, EventArgs e)
         {
+            lbl_media.Visible = true;
             btn_visualizza_M.Visible = false;
             btn_nascondi_M.Visible = true;
             i = 0;
@@ -116,7 +146,7 @@ namespace gestione_banca
         {
             btn_poveri.Visible = true;
             btn_nascondi_poveri.Visible = false;
-            lbl_media.Text = "";
+            lbl_media.Visible = false;
         }
 
         
@@ -137,6 +167,7 @@ namespace gestione_banca
                 case 3:
                     while (txt_numero.Text != numero[i])
                     {
+                        
                         i++;
                     }
                     lbl_numero.Text = "Il Cliente Selezionato è: " + nome[i] + ", Il Saldo Ammonta a:" + saldo[i];
@@ -155,5 +186,7 @@ namespace gestione_banca
                     break;
             }
         }
+
+        
     }
 }
