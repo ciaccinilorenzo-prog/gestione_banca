@@ -46,6 +46,9 @@
             this.btn_visualizza_M = new System.Windows.Forms.Button();
             this.lbl_media = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.btn_visualizzaricchione = new System.Windows.Forms.Button();
+            this.lbl_ricchioni = new System.Windows.Forms.Label();
+            this.btn_nascondiricchioni = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // cmb_dato
@@ -169,7 +172,7 @@
             // 
             // btn_nascondi_poveri
             // 
-            this.btn_nascondi_poveri.Location = new System.Drawing.Point(257, 42);
+            this.btn_nascondi_poveri.Location = new System.Drawing.Point(257, 43);
             this.btn_nascondi_poveri.Name = "btn_nascondi_poveri";
             this.btn_nascondi_poveri.Size = new System.Drawing.Size(102, 20);
             this.btn_nascondi_poveri.TabIndex = 12;
@@ -212,7 +215,7 @@
             // 
             this.lbl_media.AutoSize = true;
             this.lbl_media.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_media.Location = new System.Drawing.Point(510, 83);
+            this.lbl_media.Location = new System.Drawing.Point(506, 81);
             this.lbl_media.Name = "lbl_media";
             this.lbl_media.Size = new System.Drawing.Size(2, 15);
             this.lbl_media.TabIndex = 16;
@@ -221,17 +224,51 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(309, 285);
+            this.label3.Location = new System.Drawing.Point(38, 264);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(35, 13);
+            this.label3.Size = new System.Drawing.Size(184, 13);
             this.label3.TabIndex = 17;
-            this.label3.Text = "label3";
+            this.label3.Text = "visualizza chi ha piu denaro nel conto";
+            // 
+            // btn_visualizzaricchione
+            // 
+            this.btn_visualizzaricchione.Location = new System.Drawing.Point(41, 280);
+            this.btn_visualizzaricchione.Name = "btn_visualizzaricchione";
+            this.btn_visualizzaricchione.Size = new System.Drawing.Size(75, 23);
+            this.btn_visualizzaricchione.TabIndex = 18;
+            this.btn_visualizzaricchione.Text = "visualizza";
+            this.btn_visualizzaricchione.UseVisualStyleBackColor = true;
+            this.btn_visualizzaricchione.Click += new System.EventHandler(this.btn_visualizzaricchione_Click);
+            // 
+            // lbl_ricchioni
+            // 
+            this.lbl_ricchioni.AutoSize = true;
+            this.lbl_ricchioni.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_ricchioni.Location = new System.Drawing.Point(44, 316);
+            this.lbl_ricchioni.Name = "lbl_ricchioni";
+            this.lbl_ricchioni.Size = new System.Drawing.Size(2, 15);
+            this.lbl_ricchioni.TabIndex = 19;
+            this.lbl_ricchioni.Visible = false;
+            // 
+            // btn_nascondiricchioni
+            // 
+            this.btn_nascondiricchioni.Location = new System.Drawing.Point(38, 280);
+            this.btn_nascondiricchioni.Name = "btn_nascondiricchioni";
+            this.btn_nascondiricchioni.Size = new System.Drawing.Size(75, 23);
+            this.btn_nascondiricchioni.TabIndex = 20;
+            this.btn_nascondiricchioni.Text = "nascondi";
+            this.btn_nascondiricchioni.UseVisualStyleBackColor = true;
+            this.btn_nascondiricchioni.Visible = false;
+            this.btn_nascondiricchioni.Click += new System.EventHandler(this.btn_nascondiricchioni_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(730, 399);
+            this.Controls.Add(this.btn_nascondiricchioni);
+            this.Controls.Add(this.lbl_ricchioni);
+            this.Controls.Add(this.btn_visualizzaricchione);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.lbl_media);
             this.Controls.Add(this.btn_nascondi_M);
@@ -278,6 +315,9 @@
         private System.Windows.Forms.Button btn_visualizza_M;
         private System.Windows.Forms.Label lbl_media;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Button btn_visualizzaricchione;
+        private System.Windows.Forms.Label lbl_ricchioni;
+        private System.Windows.Forms.Button btn_nascondiricchioni;
     }
 }
 

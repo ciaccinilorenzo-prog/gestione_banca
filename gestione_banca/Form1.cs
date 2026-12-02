@@ -12,15 +12,15 @@ namespace gestione_banca
 {
     public partial class Form1 : Form
     {
-        int[] // array interi 
-        saldo = new int[] {11534, -2345, 3451, 127, 45673, -13, 3452};
-        // fine array interi
+        int[]
+        saldo = new int[] { 11534, -2345, 3451, 127, 45673, -13, 3452 };
+
         int i;
 
         public struct persona
         {
             public string cognome;
-            public string nome; 
+            public string nome;
         }
 
         string[] numero = new string[] { "11264", "99780", "00342", "03419", "34562", "09887", "02341" };
@@ -47,7 +47,7 @@ namespace gestione_banca
             p6.cognome = "Zeri";
             p7.nome = "Maria";
             p7.cognome = "Botti";
-            
+
 
             persone = new persona[] { mario, p2, p3, p4, p5, p6, p7 };
         }
@@ -55,7 +55,7 @@ namespace gestione_banca
         private void cmb_dato_SelectedIndexChanged(object sender, EventArgs e)
         {
 
-            switch(cmb_dato.SelectedIndex)
+            switch (cmb_dato.SelectedIndex)
             {
                 case 1:
                     txt_nome.Visible = true;
@@ -77,10 +77,10 @@ namespace gestione_banca
                     btn_controllo.Enabled = true;
                     break;
 
-                case 2: 
-                    txt_nome.Visible=false;
+                case 2:
+                    txt_nome.Visible = false;
                     lbl_nome.Visible = false;
-                    txt_importo.Visible=true;
+                    txt_importo.Visible = true;
                     lbl_saldo.Visible = true;
                     txt_numero.Visible = false;
                     lbl_numero.Visible = false;
@@ -88,10 +88,10 @@ namespace gestione_banca
                     break;
 
                 case 0:
-                    txt_importo.Visible= false;
-                    lbl_saldo.Visible= false;
+                    txt_importo.Visible = false;
+                    lbl_saldo.Visible = false;
                     txt_numero.Visible = false;
-                    lbl_numero.Visible= false;
+                    lbl_numero.Visible = false;
                     txt_nome.Visible = false;
                     lbl_nome.Visible = false;
                     btn_controllo.Enabled = false;
@@ -110,9 +110,9 @@ namespace gestione_banca
             {
                 if (saldo[i] < 0)
                 {
-                    output = output + nome[i] + ", ";
+                    output = output + persone[i] + ", ";
                 }
-                
+
                 i++;
             }
 
@@ -124,7 +124,7 @@ namespace gestione_banca
             btn_poveri.Visible = true;
             btn_nascondi_poveri.Visible = false;
             lbl_poveri.Visible = false;
-            
+
         }
 
         private void btn_visualizza_M_Click(object sender, EventArgs e)
@@ -149,7 +149,7 @@ namespace gestione_banca
             lbl_media.Visible = false;
         }
 
-        
+
 
         private void btn_controllo_Click(object sender, EventArgs e)
         {
@@ -157,7 +157,7 @@ namespace gestione_banca
             {
                 case 1:
 
-                    while (txt_nome.Text != nome[i])
+                    while (txt_nome.Text != persone[i].nome || txt_nome.Text != persone[i].cognome)
                     {
                         i++;
                     }
@@ -167,10 +167,10 @@ namespace gestione_banca
                 case 3:
                     while (txt_numero.Text != numero[i])
                     {
-                        
+
                         i++;
                     }
-                    lbl_numero.Text = "Il Cliente Selezionato è: " + nome[i] + ", Il Saldo Ammonta a:" + saldo[i];
+                    lbl_numero.Text = "Il Cliente Selezionato è: " + persone[i].nome + persone[i].cognome + ", Il Saldo Ammonta a:" + saldo[i];
                     break;
 
                 case 2:
@@ -178,15 +178,41 @@ namespace gestione_banca
                     {
                         i++;
                     }
-                    lbl_saldo.Text = "Il Cliente Selezionato è: " + nome[i] + ", il Numero Cliente è: " + numero[i];
+                    lbl_saldo.Text = "Il Cliente Selezionato è: " + persone[i].nome + persone[i].cognome + ", il Numero Cliente è: " + numero[i];
                     break;
 
                 case 0:
-                    
+
                     break;
             }
         }
 
-        
+        private void btn_visualizzaricchione_Click(object sender, EventArgs e)
+        {
+            btn_nascondiricchioni.Visible = true;
+            btn_visualizzaricchione.Visible = false;
+            lbl_ricchioni.Visible = true;
+            i = 0;
+            int max = 0, j = 0;
+            for(i = 0; i < 7; i++)
+            {
+                if (saldo[i] > max)
+                {
+                    max = saldo[i];
+                    j = i;
+                }
+            }
+            lbl_ricchioni.Text = "La Persona Con Più Soldi Nel Conto è: " + persone[j].nome + " " + persone[j].cognome;
+        }
+
+        private void btn_nascondiricchioni_Click(object sender, EventArgs e)
+        {
+            btn_nascondiricchioni.Visible = false;
+            btn_visualizzaricchione.Visible = true;
+            lbl_ricchioni.Visible = false;
+        }
     }
 }
+
+        
+
