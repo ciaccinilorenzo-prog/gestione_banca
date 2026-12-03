@@ -110,13 +110,13 @@ namespace gestione_banca
             {
                 if (saldo[i] < 0)
                 {
-                    output = output + persone[i] + ", ";
+                    output += persone[i];
                 }
 
                 i++;
             }
 
-            lbl_poveri.Text = "I clienti con il conto negativo (i poveri) sono: " + output;
+            lbl_poveri.Text = "I clienti con il conto negativo sono: " + output;
         }
 
         private void btn_nascondi_poveri_Click(object sender, EventArgs e)
@@ -211,6 +211,8 @@ namespace gestione_banca
             btn_visualizzaricchione.Visible = true;
             lbl_ricchioni.Visible = false;
         }
+
+        
     }
 }
 

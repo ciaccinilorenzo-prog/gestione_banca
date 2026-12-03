@@ -146,9 +146,9 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(254, 13);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(165, 13);
+            this.label1.Size = new System.Drawing.Size(145, 13);
             this.label1.TabIndex = 9;
-            this.label1.Text = "Vedi Chi è Fallito cioè Con i Debiti";
+            this.label1.Text = "Vedi Chi ha Il Conto In Rosso";
             // 
             // btn_poveri
             // 
@@ -164,7 +164,7 @@
             // 
             this.lbl_poveri.AutoSize = true;
             this.lbl_poveri.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_poveri.Location = new System.Drawing.Point(257, 86);
+            this.lbl_poveri.Location = new System.Drawing.Point(257, 88);
             this.lbl_poveri.Name = "lbl_poveri";
             this.lbl_poveri.Size = new System.Drawing.Size(2, 15);
             this.lbl_poveri.TabIndex = 11;
